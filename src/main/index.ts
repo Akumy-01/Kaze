@@ -5,6 +5,7 @@ import { promises as fs, createReadStream, existsSync, readFileSync, writeFileSy
 import { Readable, Transform } from 'stream'
 import crypto from 'crypto'
 import vm from 'vm'
+import { registerAcquisitionIpc } from './acquisition/ipc'
 import {
   getDesktopLyricPersistedBounds,
   getDesktopLyricWindow,
@@ -724,6 +725,7 @@ function collectAudioArgs(argv: string[]) {
 
 /* ---------------- IPC ---------------- */
 function registerIpc() {
+  registerAcquisitionIpc(() => win)
   ipcMain.on('media:origin', (e) => {
     e.returnValue = mediaOriginInfo
   })

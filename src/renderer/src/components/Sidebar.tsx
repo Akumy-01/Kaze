@@ -15,6 +15,7 @@ import {
   Search,
   X,
   FolderPlus,
+  Download,
   PanelLeftClose,
   PanelLeftOpen
 } from 'lucide-react'
@@ -284,6 +285,7 @@ export function Sidebar() {
         </div>
 
         <NavItem view={{ name: 'songs' }} icon={<Music2 size={17} />} label="歌曲" collapsed={collapsed} onTip={setTip} />
+        <NavItem view={{ name: 'acquisition' }} icon={<Download size={17} />} label="获取 FLAC" collapsed={collapsed} onTip={setTip} />
         <NavItem view={{ name: 'albums' }} icon={<Disc3 size={17} />} label="专辑" collapsed={collapsed} onTip={setTip} />
         <NavItem view={{ name: 'artists' }} icon={<MicVocal size={17} />} label="艺人" collapsed={collapsed} onTip={setTip} />
         <NavItem view={{ name: 'liked' }} icon={<Heart size={17} />} label="喜欢的歌曲" collapsed={collapsed} onTip={setTip} />

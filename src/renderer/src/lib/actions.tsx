@@ -16,7 +16,8 @@ import {
   Activity,
   Languages,
   Pencil,
-  ImageDown
+  ImageDown,
+  Download
 } from 'lucide-react'
 import type { Track } from '../../../shared/types'
 import { usePlayer } from '../store/player'
@@ -107,6 +108,7 @@ export function trackMenu(t: Track, ctx: { list?: string[]; index?: number; play
       onClick: () => ui.openDialog({ kind: 'metadataMatch', trackId: t.id, tab: 'edit' })
     },
     { label: '智能匹配与完善标签', icon: <Tag size={14} />, onClick: () => ui.openDialog({ kind: 'metadataMatch', trackId: t.id, tab: 'match' }) },
+    { label: '查找授权 FLAC 音源', icon: <Download size={14} />, onClick: () => ui.navigate({ name: 'acquisition', param: t.id }) },
     {
       label: '另存专辑封面',
       icon: <ImageDown size={14} />,

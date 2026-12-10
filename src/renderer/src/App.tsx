@@ -26,6 +26,7 @@ import {
   SearchView
 } from './views/Library'
 import { SettingsView } from './views/Settings'
+import { AcquisitionView } from './views/Acquisition'
 import { NowPlaying } from './nowplaying/NowPlaying'
 import { ScrollContext } from './lib/scroll'
 
@@ -41,7 +42,8 @@ const VIEW_TITLE: Record<string, string> = {
   recent: '最近播放',
   ranking: '听歌排行',
   search: '搜索',
-  settings: '设置'
+  settings: '设置',
+  acquisition: '获取 FLAC'
 }
 
 export default function App() {
@@ -222,6 +224,7 @@ export default function App() {
               {view.name === 'ranking' && <RankingView />}
               {view.name === 'search' && <SearchView />}
               {view.name === 'settings' && <SettingsView />}
+              {view.name === 'acquisition' && <AcquisitionView trackId={view.param} />}
             </div>
           </ScrollContext.Provider>
         </div>

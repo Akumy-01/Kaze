@@ -1,4 +1,5 @@
 import { contextBridge, ipcRenderer, webUtils } from 'electron'
+import type { AcquisitionJob, AcquisitionQuery, AcquisitionSearch } from '../shared/acquisition'
 import type {
   LibraryData,
   LyricCandidate,
@@ -34,6 +35,14 @@ const mediaOrigin = (() => {
 
 const api = {
   mediaOrigin,
+  acquisition: {
+    info: (): Promise<{ destination: string; catalog: string; license: string; jobs: AcquisitionJob[] }> => ipcRenderer.invoke('acquisition:info'),
+    search: (q: AcquisitionQuery): Promise<AcquisitionSearch> => ipcRenderer.invoke('acquisition:search', q),
+    enqueue: (key: string): Promise<AcquisitionJob> => ipcRenderer.invoke('acquisition:enqueue', key),
+    cancel: (id: string): Promise<void> => ipcRenderer.invoke('acquisition:cancel', id),
+    pickDestination: (): Promise<string> => ipcRenderer.invoke('acquisition:pickDestination'),
+    onJobs: (cb: (jobs: AcquisitionJob[]) => void) => on('acquisition:jobs', cb)
+  },
   library: {
     get: (): Promise<LibraryData> => ipcRenderer.invoke('library:get'),
     importFolder: (): Promise<LibraryData | null> => ipcRenderer.invoke('library:importFolder'),

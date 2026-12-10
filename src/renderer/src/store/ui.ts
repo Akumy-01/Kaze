@@ -15,6 +15,7 @@ export type ViewName =
   | 'ranking'
   | 'search'
   | 'settings'
+  | 'acquisition'
 
 export interface View {
   name: ViewName
